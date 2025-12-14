@@ -3,7 +3,7 @@
 body {
     margin: 0;
     font-family: "Georgia", serif;
-    background: #f5eee3;
+    background: #f7f1e8;
     color: #222;
 }
 
@@ -41,8 +41,8 @@ body {
 }
 
 .intro .red { color: #c0392b; }
-.intro .green { color: #2e8b57; }
-.intro .orange { color: #d35400; }
+.intro .green { color: #537d5d; }
+ .intro .orange { color: #ff751f; }
 .intro .blue { color: #2980b9; }
 .bold { font-weight: bold; }
 
@@ -58,7 +58,7 @@ body {
 
 .underline {
     width: 180px;
-    border: 2px solid #d35400;
+    border: 2px solid #ff751f;
     margin: 10px auto 30px auto;
 }
 
@@ -77,7 +77,7 @@ input {
     width: 100%;
     padding: 15px;
     margin-bottom: 15px;
-    border: 2px solid #2e8b57;
+    border: 2px solid #537d5d;
     border-radius: 25px;
     outline: none;
 }
@@ -95,7 +95,7 @@ input {
 
 .option {
     position: relative;
-    border: 2px solid #2e8b57;
+    border: 2px solid #537d5d;
     padding: 14px 20px;
     border-radius: 25px;
     margin-bottom: 12px;
@@ -113,12 +113,12 @@ input {
 .option .check {
     width: 20px;
     height: 20px;
-    border: 2px solid #2e8b57;
+    border: 2px solid #537d5d;
     border-radius: 50%;
 }
 
 .option input:checked + .check {
-    background: #2e8b57;
+    background: #537d5d;
 }
 
 .icon {
@@ -135,7 +135,7 @@ input {
 .btn-continuar {
     width: 200px;
     height: 45px;
-    background-color: #2e8b57;
+    background-color: #537d5d;
     border: none;
     color: #fff;
     font-size: 18px;
@@ -144,7 +144,7 @@ input {
 }
 
 .btn-continuar:hover {
-    background-color: #267648;
+    background-color: #466a4f;
 }
 .btn-center {
     text-align: center;
@@ -157,7 +157,7 @@ input {
     display: inline-block;
     width: 200px;
     height: 45px;
-    background-color: #2e8b57;
+    background-color: #537d5d;
     border: none;
     color: #fff;
     font-size: 18px;
