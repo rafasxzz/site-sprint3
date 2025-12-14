@@ -1,0 +1,31 @@
+
+.qr-pix {
+    width: 180px;   /* ajuste como quiser */
+    height: auto;   /* mantém proporção */
+}
+.qr-wrapper img {
+    width: 180px;  /* diminui */
+    height: auto;
+}
+
+.btn-doar {
+    background: #537d5d;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.pix-container {
+    margin-bottom: 120px;
+}
+body {
+    min-height: 100vh;      /* altura mínima da tela */
+    display: flex;
+    flex-direction: column;
+}
+
+footer {
+    margin-top: auto;
+    margin-top: 80px;
+}

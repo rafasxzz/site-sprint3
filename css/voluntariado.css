@@ -1,0 +1,434 @@
+/* ===== GERAL ===== */
+/* Box sizing global e evitar rolagem horizontal */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* impede arrastar/rolar na horizontal */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+}
+
+/* ===== HEADER/NAVBAR (MENU) ===== */
+header.menu {
+    width: 100%;
+    padding: 20px 50px; /* usar mesmo espaçamento do estilo global */
+    background-color: #537d5d;
+    display: flex;
+    justify-content: space-between; /* manter logo à esquerda e menu/CTA à direita */
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Forçar tamanho e alinhamento da logo nesta página (corrige sobrescrita inesperada) */
+header.menu .logo img {
+    width: 120px !important;
+    height: auto !important;
+    display: block;
+    align-self: center;
+    margin: 0 6px 0 0;
+}
+
+header.menu .logo {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+header.menu nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    padding: 0;
+    margin: 0;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+header.menu nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+header.menu nav ul li a:hover {
+    color: #ff751f;
+}
+
+header.menu nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #ff751f;
+    bottom: -8px;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+}
+
+/* Wrapper interno para centralizar o conteúdo do header */
+.menu-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0; /* deixar padding controlado pelo header global */
+}
+
+.menu-inner nav {
+    flex: 1;
+}
+
+.menu-inner nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.btn-menu {
+    background-color: #ff751f;
+    border: none;
+    padding: 10px 22px;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-menu:hover {
+    background-color: #d36119;
+}
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+.voluntariado-hero {
+    /* imagem de fundo igual ao hero principal do site + camada semi-transparente por cima */
+    background: linear-gradient(135deg, rgba(83,125,93,0.65) 0%, rgba(70,106,79,0.65) 100%),
+                url("../images/fundopg1.png") center/cover no-repeat;
+    color: white;
+    padding: 28px 20px; /* reduzido para diminuir altura da faixa */
+    text-align: center;
+    margin-bottom: 0; /* remover espaço entre hero e seção seguinte */
+    min-height: 120px; /* mantém presença visual menor */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.voluntariado-hero h1 {
+    font-family: 'Bree Serif', serif;
+    font-size: 1.9rem; /* reduzido para ajustar ao novo tamanho */
+    margin: 0 0 6px 0;
+}
+
+.voluntariado-hero p {
+    font-size: 1rem;
+    opacity: 0.95;
+    margin: 0;
+}
+
+/* ===== WRAPPER PARA CONTEÚDO ===== */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.voluntariado-container {
+    max-width: 600px;
+    margin: 0 auto 60px;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+/* Seção que contém a caixa de cadastro - arte de fundo por trás do cartão branco */
+.voluntariado-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0; /* remover espaçamento para a imagem ficar rente às faixas */
+    background: url("../images/fundopg1.png") center/cover no-repeat;
+}
+
+/* camada semi-transparente sobre a imagem para melhorar contraste */
+.voluntariado-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55); /* véu preto semi-transparente por trás do cartão */
+    pointer-events: none;
+}
+
+/* garantir que o cartão branco fique acima da overlay */
+.voluntariado-container {
+    position: relative;
+    z-index: 2;
+}
+
+.voluntariado-container h2 {
+    font-family: 'Bree Serif', serif;
+    color: #537d5d;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.intro-text {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+/* ===== FORMULÁRIO ===== */
+.form-voluntariado {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* ===== LABELS E INPUTS ===== */
+.form-voluntariado label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.form-voluntariado input,
+.form-voluntariado select,
+.form-voluntariado textarea {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.form-voluntariado input:focus,
+.form-voluntariado select:focus,
+.form-voluntariado textarea:focus {
+    outline: none;
+    border-color: #537d5d;
+    box-shadow: 0 0 8px rgba(83, 125, 93, 0.2);
+}
+
+.form-voluntariado input::placeholder,
+.form-voluntariado textarea::placeholder {
+    color: #999;
+}
+
+/* ===== TEXTAREA ===== */
+.form-voluntariado textarea {
+    resize: vertical;
+    font-family: inherit;
+    padding: 12px 16px;
+}
+
+/* ===== SELECT ===== */
+.form-voluntariado select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23537d5d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* ===== BOTÕES ===== */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-submit,
+.btn-reset {
+    padding: 14px 40px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #537d5d 0%, #466a4f 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(83, 125, 93, 0.3);
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #466a4f 0%, #355038 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(83, 125, 93, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-reset {
+    background: #f0f0f0;
+    color: #537d5d;
+    border: 2px solid #537d5d;
+}
+
+.btn-reset:hover {
+    background: #537d5d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-reset:active {
+    transform: translateY(0);
+}
+
+/* ===== MENSAGENS DE SUCESSO/ERRO ===== */
+.message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+    header nav ul {
+        flex-direction: column;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .voluntariado-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .voluntariado-container {
+        padding: 25px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-reset {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header nav ul {
+        gap: 10px;
+    }
+
+    header nav ul li a {
+        font-size: 0.9rem;
+    }
+
+    .voluntariado-hero {
+        padding: 40px 15px;
+    }
+
+    .voluntariado-hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .voluntariado-container {
+        padding: 20px;
+        margin: 0 10px 40px;
+    }
+
+    .voluntariado-container h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #5C8F67;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+footer p {
+    margin: 0;
+}

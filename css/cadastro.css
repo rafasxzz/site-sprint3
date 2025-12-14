@@ -1,0 +1,127 @@
+/* ======== CONFIGURAÇÃO GERAL ======== */
+body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: #f5eee3;
+    color: #222;
+}
+
+/* ======== HERO DA PÁGINA ======== */
+.hero {
+    position: relative;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-bg {
+    background-image: url("../images/doacao-header.svg");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(60%);
+    position: absolute;
+    inset: 0;
+}
+
+.hero h1 {
+    position: relative;
+    color: white;
+    font-size: 4rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* ======== TEXTO INTRODUTÓRIO ======== */
+.intro {
+    padding: 40px 80px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.intro .red { color: #c0392b; }
+.intro .green { color: #2e8b57; }
+.intro .orange { color: #d35400; }
+.intro .blue { color: #2980b9; }
+.bold { font-weight: bold; }
+
+/* ======== FORMULÁRIO ======== */
+.form-container {
+    padding: 40px;
+    text-align: center;
+}
+
+.form-container h2 {
+    font-size: 2.5rem;
+}
+
+.underline {
+    width: 180px;
+    border: 2px solid #d35400;
+    margin: 10px auto 30px auto;
+}
+
+form {
+    width: 420px;
+    margin: auto;
+}
+
+label {
+    font-size: 0.8rem;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #2e8b57;
+    border-radius: 25px;
+    outline: none;
+}
+
+/* ======== FORMA DE PAGAMENTO ======== */
+.pagamento {
+    padding: 40px;
+    text-align: center;
+}
+
+.pag-opcoes {
+    width: 420px;
+    margin: 0 auto;
+}
+
+.option {
+    position: relative;
+    border: 2px solid #2e8b57;
+    padding: 14px 20px;
+    border-radius: 25px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.option input {
+    display: none;
+}
+
+.option .check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #2e8b57;
+    border-radius: 50%;
+}
+
+.option input:checked + .check {
+    background: #2e8b57;
+}
+
+.icon {
+    font-size: 1.2rem;
+}
+
+
