@@ -591,7 +591,9 @@ body {
     background-image: url("../images/fundopg1.png");
     background-size: cover;
     background-position: center;
-    height: 90vh;
+  height: 90vh;
+  position: relative; /* criar contexto de empilhamento */
+  z-index: 0;        /* garantir que o fundo fique atrás das ilhas */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -616,8 +618,10 @@ body {
     display: flex;
     justify-content: center;
     gap: 25px;
-    margin-top: -90px;  /* FAZ SUBIR SOBRE A IMAGEM */
+    margin-top: -40px;  /* reduzido para ficar menos subido acima da imagem */
     margin-bottom: 60px;
+  position: relative; /* permitir z-index acima do fundo */
+  z-index: 2;
 }
 
 .ilha {
@@ -629,6 +633,21 @@ body {
     border: 2px solid #ff751f;
     box-shadow: 0 8px 18px rgba(0,0,0,0.18);
     transition: .3s ease-in-out;
+  position: relative; /* garantir acima do fundo */
+  z-index: 3;
+}
+
+/* Ajustes responsivos para as ilhas */
+@media (max-width: 900px) {
+  .hero-ilhas { margin-top: -30px; gap: 16px; }
+  .ilha { width: 300px; padding: 30px 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero-ilhas { margin-top: -10px; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+  .ilha { width: calc(100% - 40px); padding: 20px; }
+  .ilha h3 { font-size: 36px; }
+  .ilha span { font-size: 20px; }
 }
 
 .ilha:hover {
